@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+build/.work/
+build/.spec/
+build/.icons/
+dist/
+
+AI_CONTEXT.md
+.pytest_cache/
+*.log
+*.tmp

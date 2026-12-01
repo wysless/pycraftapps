@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycraftapps"
+dynamic = ["version"]
+description = "Unified desktop utility suite powered by pycraftapps_core and CustomTkinter."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "wysless"}
+]
+requires-python = ">=3.10"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "customtkinter>=5.2.2,<7",
+    "pillow>=10.0.0",
+    "pystray>=0.19.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.0",
+    "pyflakes>=3.2.0",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "pycraftapps_core.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["pycraftapps_core*"]
+
+[tool.setuptools.package-data]
+pycraftapps_core = ["locales/*.json"]

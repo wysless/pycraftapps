@@ -1,0 +1,107 @@
+# PyCraftApps — automatic Windows + Linux builds and GitHub Release.
+#
+# How to publish a release (no local building needed):
+#   1. Push the code to GitHub.
+#   2. Create a version tag and push it, e.g.:
+#        git tag v1.0
+#        git push origin v1.0
+#      (or: GitHub → Releases → "Draft a new release" → choose a new tag "v1.0" → Publish)
+#   3. GitHub builds AutoShutdown + UploadChecker on Windows and Linux and attaches
+#      the files to the release under the "Releases" tab.
+#
+# It can also be started by hand from the "Actions" tab (Run workflow); in that case the
+# files are only stored as downloadable build artifacts, no release is created.
+
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          # Oldest still-supported Ubuntu runner: binaries built against an older glibc
+          # also run on newer Linux distributions.
+          - os: ubuntu-22.04
+            platform: linux
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux system packages
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+
+      - name: Install Python dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Pre-flight checks (Windows)
+        if: matrix.platform == 'windows'
+        run: python tools/check.py
+
+      - name: Pre-flight checks (Linux, virtual display)
+        if: matrix.platform == 'linux'
+        run: xvfb-run -a python tools/check.py
+
+      - name: Build all apps
+        run: python build/build_all.py
+
+      - name: Package Linux binaries (keeps the executable permission)
+        if: matrix.platform == 'linux'
+        run: |
+          cd dist/linux
+          for f in *; do
+            [ -f "$f" ] || continue
+            case "$f" in *.tar.gz) continue ;; esac
+            chmod +x "$f"
+            tar -czf "$f-linux.tar.gz" "$f"
+          done
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PyCraftApps-${{ matrix.platform }}
+          path: |
+            dist/windows/*.exe
+            dist/linux/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Create release and attach files
+        uses: softprops/action-gh-release@v2
+        with:
+          name: PyCraftApps ${{ github.ref_name }}
+          files: release-files/*
+          generate_release_notes: true

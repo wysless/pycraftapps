@@ -1,0 +1,48 @@
+# PyCraftApps — fast pre-flight CI validation (pyflakes, locales, startup smoke tests)
+# Runs on branch pushes and pull requests without building heavy binaries.
+
+name: Check
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  check:
+    name: Pre-flight checks (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: ubuntu-22.04
+            platform: linux
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux system packages
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+
+      - name: Install check dependencies
+        run: pip install -r requirements.txt "pyflakes>=3.2.0"
+
+      - name: Run pre-flight checks (Windows)
+        if: matrix.platform == 'windows'
+        run: python tools/check.py
+
+      - name: Run pre-flight checks (Linux, virtual display)
+        if: matrix.platform == 'linux'
+        run: xvfb-run -a python tools/check.py

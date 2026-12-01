@@ -1,0 +1,13 @@
+{
+  "id": "uploadchecker",
+  "name": "UploadChecker",
+  "version": "1.0",
+  "icon": "icon.ico",
+  "has_tray": false,
+  "hidden_imports": [],
+  "base_w": 850,
+  "base_h": 800,
+  "min_w": 680,
+  "min_h": 560,
+  "default_resizable": true
+}

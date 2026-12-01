@@ -1,0 +1,12 @@
+{
+  "id": "autoshutdown",
+  "name": "AutoShutdown",
+  "version": "1.0",
+  "icon": "icon.ico",
+  "has_tray": true,
+  "hidden_imports": [],
+  "min_width": 390,
+  "base_h": 495,
+  "max_grow": 2.2,
+  "default_resizable": false
+}
