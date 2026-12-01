@@ -32,10 +32,12 @@ jobs:
         include:
           - os: windows-latest
             platform: windows
+            artifact_path: dist/windows/*.exe
           # Oldest still-supported Ubuntu runner: binaries built against an older glibc
           # also run on newer Linux distributions.
           - os: ubuntu-22.04
             platform: linux
+            artifact_path: dist/linux/*.tar.gz
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -82,9 +84,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PyCraftApps-${{ matrix.platform }}
-          path: |
-            dist/windows/*.exe
-            dist/linux/*.tar.gz
+          path: ${{ matrix.artifact_path }}
           if-no-files-found: error
 
   release:
@@ -99,9 +99,20 @@ jobs:
           path: release-files
           merge-multiple: true
 
+      - name: Prepare and verify release files
+        run: |
+          mkdir -p release-flat
+          find release-files -type f \( -name '*.exe' -o -name '*.tar.gz' \) -exec cp -v {} release-flat/ \;
+          ls -lh release-flat
+          ls release-flat/*.exe
+          ls release-flat/*.tar.gz
+
       - name: Create release and attach files
         uses: softprops/action-gh-release@v2
         with:
           name: PyCraftApps ${{ github.ref_name }}
-          files: release-files/*
+          files: |
+            release-flat/*.exe
+            release-flat/*.tar.gz
+          fail_on_unmatched_files: true
           generate_release_notes: true
