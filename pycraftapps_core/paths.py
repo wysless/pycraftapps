@@ -8,7 +8,7 @@ Supports:
 - Running directly from source (PyCraftApps/apps/<app>/main.py)
 - Running as a frozen PyInstaller executable (sys._MEIPASS)
 - Custom per-app .ico files (priority over generated fallback icons)
-- Single shared brand logo in assets/logo.png
+- Single shared brand logo in assets/logo.png (rasterized from assets/logo.svg)
 """
 from __future__ import annotations
 

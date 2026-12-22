@@ -165,7 +165,7 @@ Minden színtoken `(light_mode, dark_mode)` szín-pár, fagyasztott (`frozen`) s
   * `self._sync_titlebar(win=None)` – Windows DWM világos/sötét címsor szinkronizálása.
   * `self.settings_row(page, text, desc="", pady=5) -> ctk.CTkFrame` – kétoszlopos beállítási sor (`height=0` tömör sorokkal) opcionális, írásjel (pont) nélküli rövid halványított (`theme.TEXT.muted`) leírással alul, dinamikus `wraplength`-kezeléssel.
   * `self.settings_switch_row(page, text, variable: tk.BooleanVar, command, desc="") -> ctk.CTkSwitch` – egységes beállítás-kapcsoló sor (opcionális leírással, a 110 px-es lenyílók alá középre igazított `36×18`-as kapcsolóval).
-  * `self.build_common_settings(page, extra_builder=None)` – felépíti a közös **Beállítások** fület leírásokkal ellátva (*Nyelv*, *Téma*, *Felület mérete* csúszka, `extra_builder(page)` vagy alap *Átméretezhető ablak* kapcsoló, legalul pedig `assets/logo.png` + `<App> <v>  ·  Core <v>`).
+  * `self.build_common_settings(page, extra_builder=None)` – felépíti a közös **Beállítások** fület leírásokkal ellátva (*Nyelv*, *Téma*, *Felület mérete* csúszka, `extra_builder(page)` vagy alap *Átméretezhető ablak* kapcsoló, legalul pedig `assets/logo.png` (`assets/logo.svg` vektoros forrásból) + `<App> <v>  ·  Core <v>`).
   * `self._resync_widgets()`, `self._set_label(label, text)`, `self._save_base()`, `self._apply_dynamic()`.
 * **Kötelezően megvalósítandó hookok:**
   * `_build_ui(self) -> None`: felépíti a felületet a `self._create_shell_pages([...])` használatával, beállítja `self.nav.set(...)` és `self._show_page(self._page)` hívásokat.

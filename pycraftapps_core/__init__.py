@@ -6,7 +6,7 @@ PyCraftApps Core - Shared desktop UI framework, theming, i18n, settings, and win
 """
 from __future__ import annotations
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 from . import theme
 from .i18n import LANGS, detect_language, t

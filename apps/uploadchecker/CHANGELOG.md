@@ -8,6 +8,22 @@
 
 ---
 
+## [1.1] - 2026-12-22
+
+### [EN]
+#### Changed
+* Moved video thumbnail and channel avatar image decoding and 4× LANCZOS corner/circle masking onto background worker threads (`_decode_thumb_pil`, `_decode_avatar_pils`) with thread-safe mask caching (`_THUMB_MASK_CACHE`, `_CIRCLE_MASK_CACHE`), keeping the UI thread responsive during list loads and scrolling.
+* Reused a single shared card title font (`self._font_card_title`) across all result and channel rows instead of allocating a new `CTkFont` per row.
+* Debounced YouTube API key saves by `300 ms` (`_schedule_key_save` / `_flush_key_save`), flushing immediately on `<FocusOut>`, `<Return>`, and window close instead of rewriting `settings.json` on every keystroke.
+
+### [HU]
+#### Módosítva
+* A videó-bélyegképek és csatornaavatarok dekódolását, valamint a 4× LANCZOS sarok-/körmaszkolást áthelyeztük a háttérszálakra (`_decode_thumb_pil`, `_decode_avatar_pils`) szálbiztos maszk-gyorsítótárral (`_THUMB_MASK_CACHE`, `_CIRCLE_MASK_CACHE`), így nagy listák betöltésekor és görgetéskor is reszponzív marad a felület.
+* Minden találati és csatornasor egyetlen megosztott `CTkFont` példányt használ (`self._font_card_title`) soronkénti új font létrehozása helyett.
+* A YouTube API-kulcs mentése `300 ms`-os debounce-ot kapott (`_schedule_key_save` / `_flush_key_save`), fókuszvesztéskor, `Enter` lenyomásakor és bezáráskor pedig azonnal kiíródik — így nem írja újra a `settings.json` fájlt minden egyes billentyűleütésnél.
+
+---
+
 ## [1.0] - 2026-12-01
 
 ### [EN]

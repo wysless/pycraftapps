@@ -5,7 +5,7 @@
 AutoShutdown - schedule a shutdown, restart, sign-out, hibernate or sleep.
 
 Windows 10/11 & Linux — Python 3.10+
-    pip install customtkinter==5.2.2 pystray pillow
+    pip install "customtkinter>=5.2.2,<7" pystray pillow
 """
 from __future__ import annotations
 

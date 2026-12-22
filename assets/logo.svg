@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 354" role="img" aria-label="PyCraftApps">
+  <defs>
+
+    <clipPath id="sn-body">
+      <path d="M 140,23 L 198,23 C 242,23 268,54 268,104 C 268,154 240,181 192,181 L 122,181 C 94,181 78,193 78,212 L 210,212 C 248,212 268,232 268,260 C 268,295 234,324 184,330 C 202,315 207,296 196,280 L 116,280 C 56,280 21,250 21,202 C 21,158 54,124 116,124 L 184,124 C 199,124 208,117 208,107 C 208,97 199,90 184,90 L 104,90 C 84,90 74,82 74,72 C 74,56 98,23 140,23 Z"/>
+    </clipPath>
+    <linearGradient id="sn-top" x1="80" y1="22" x2="265" y2="125" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#80ED69"/>
+      <stop offset="55%" stop-color="#45DA78"/>
+      <stop offset="100%" stop-color="#22BF84"/>
+    </linearGradient>
+    <linearGradient id="sn-mid-back" x1="255" y1="70" x2="155" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#23BA80"/>
+      <stop offset="55%" stop-color="#179473"/>
+      <stop offset="100%" stop-color="#136F5D"/>
+    </linearGradient>
+    <linearGradient id="sn-left" x1="28" y1="142" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#68E66C"/>
+      <stop offset="48%" stop-color="#32CD7F"/>
+      <stop offset="100%" stop-color="#1AB385"/>
+    </linearGradient>
+    <linearGradient id="sn-fold" x1="78" y1="215" x2="195" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12554A"/>
+      <stop offset="55%" stop-color="#167663"/>
+      <stop offset="100%" stop-color="#1A8B74"/>
+    </linearGradient>
+    <linearGradient id="sn-tail" x1="125" y1="210" x2="258" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1FD08A"/>
+      <stop offset="60%" stop-color="#15B089"/>
+      <stop offset="100%" stop-color="#129980"/>
+    </linearGradient>
+    <linearGradient id="sn-tongue" x1="33" y1="90" x2="80" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E66E"/>
+      <stop offset="100%" stop-color="#48D876"/>
+    </linearGradient>
+    <linearGradient id="sn-crease" x1="258" y1="88" x2="152" y2="182" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E4E43" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0E4E43" stop-opacity="0"/>
+    </linearGradient>
+
+
+    <linearGradient id="txt-green" x1="0" y1="120" x2="0" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48DF63"/>
+      <stop offset="100%" stop-color="#33B956"/>
+    </linearGradient>
+    <linearGradient id="txt-silver" x1="0" y1="121" x2="0" y2="219" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E4E6EA"/>
+      <stop offset="100%" stop-color="#C8CCD2"/>
+    </linearGradient>
+
+  </defs>
+  <rect width="1024" height="354" rx="40" fill="#12151C"/>
+  <rect x="1.5" y="1.5" width="1021" height="351" rx="38.5" fill="none" stroke="#282E3A" stroke-width="3"/>
+  <g>
+    <!-- Forked tongue (behind clipped body, anchored deep inside nose) -->
+    <path d="M 88,70 L 54,79 L 33,75 L 43,84 L 34,100 L 58,87 L 90,81 Z" fill="url(#sn-tongue)"/>
+
+    <!-- Clipped snake body with seamless outer silhouette -->
+    <g clip-path="url(#sn-body)">
+      <!-- Base solid fill guarantees zero anti-aliasing cracks anywhere inside the body -->
+      <rect x="10" y="10" width="270" height="330" fill="#179473"/>
+
+      <!-- Lower folded dark shadow band (y=200..292, x=60..220) -->
+      <path d="M 60,200 L 220,200 L 220,292 L 60,292 Z" fill="url(#sn-fold)"/>
+
+      <!-- Subtle shadow along exact diagonal tail crease (104,212) -> (196,280) -->
+      <path d="M 88,212 L 104,212 L 196,280 L 180,280 Z" fill="#0B3E36" fill-opacity="0.28"/>
+
+      <!-- Lower tail: starts vertically above (104,212) to avoid any wedge on shelf edge -->
+      <path d="M 104,200 L 280,200 L 280,342 L 165,342 L 196,280 L 104,212 Z" fill="url(#sn-tail)"/>
+
+      <!-- Upper-right back bend -->
+      <path d="M 120,10 L 280,10 L 280,192 L 100,192 Z" fill="url(#sn-mid-back)"/>
+
+      <!-- Single seamless S-ribbon (left C-body + middle horizontal bar curving up cleanly into right bend) -->
+      <path d="M 116,114 L 194,114 C 228,114 254,96 266,56 L 280,56 L 280,192 L 122,192 C 92,192 78,200 78,212 C 78,244 86,268 116,286 L 116,292 L 10,292 L 10,114 Z" fill="url(#sn-left)"/>
+
+      <!-- Soft fold shadow under the curving middle ribbon -->
+      <path d="M 270,84 C 258,126 224,166 172,188 L 280,188 L 280,84 Z" fill="url(#sn-crease)"/>
+
+      <!-- Head + top bar curving seamlessly into upper-right outer arc (terminates inside dark U-turn cavity) -->
+      <path d="M 64,10 L 280,10 L 280,82 C 258,115 232,119 202,112 L 180,102 L 64,102 Z" fill="url(#sn-top)"/>
+
+      <!-- White circular eye -->
+      <circle cx="118" cy="54" r="9.2" fill="#FFFFFF"/>
+    </g>
+
+  </g>
+  <g>
+    <!-- Py (green) -->
+    <g fill="url(#txt-green)">
+      <path fill-rule="evenodd" d="M 316,125 C 316,122.8 317.8,121 320,121 L 358,121 C 377,121 388,133 388,151.5 C 388,170 377,182 358,182 L 332,182 L 332,214 C 332,216.2 330.2,218 328,218 L 320,218 C 317.8,218 316,216.2 316,214 Z M 332,136 L 332,167 L 356,167 C 366,167 371.5,161 371.5,151.5 C 371.5,142 366,136 356,136 Z"/>
+      <path d="M 398,147 L 405,147 C 407.2,147 409,148.8 409,151 L 409,192 C 409,200.5 414,204.5 422.5,204.5 C 431,204.5 439.5,200 439.5,191 L 439.5,151 C 439.5,148.8 441.3,147 443.5,147 L 451,147 C 453.2,147 455,148.8 455,151 L 455,216 C 455,235 444,246 424.5,246 L 402,246 C 399.8,246 398,244.2 398,242 L 398,235 C 398,232.8 399.8,231 402,231 L 423,231 C 434,231 439.5,225.5 439.5,215.5 L 439.5,211.5 C 434.5,216 428,218.5 419.5,218.5 C 403.5,218.5 394,208.5 394,193 L 394,151 C 394,148.8 395.8,147 398,147 Z"/>
+    </g>
+
+    <!-- Craft (silver-white) -->
+    <g fill="url(#txt-silver)">
+      <path d="M 508,121 L 529,121 C 531.2,121 533,122.8 533,125 L 533,132.5 C 533,134.7 531.2,136.5 529,136.5 L 508,136.5 C 490,136.5 480.5,148 480.5,169.5 C 480.5,191 490,202.5 508,202.5 L 529,202.5 C 531.2,202.5 533,204.3 533,206.5 L 533,214 C 533,216.2 531.2,218 529,218 L 507,218 C 479,218 464,200 464,169.5 C 464,139 479,121 508,121 Z"/>
+      <path d="M 564,147 L 578,147 C 580.2,147 582,148.8 582,151 L 582,158 C 582,160.2 580.2,162 578,162 L 566.5,162 C 561,162 558.5,165 558.5,171 L 558.5,214 C 558.5,216.2 556.7,218 554.5,218 L 547,218 C 544.8,218 543,216.2 543,214 L 543,169 C 543,154.5 550.5,147 564,147 Z"/>
+      <path fill-rule="evenodd" d="M 592,147 L 619,147 C 634,147 642,155 642,169.5 L 642,214 C 642,216.2 640.2,218 638,218 L 605,218 C 591.5,218 585,210 585,196 C 585,181.5 593,174 608.5,174 L 626.5,174 L 626.5,170 C 626.5,164 623,161 616,161 L 592,161 C 589.8,161 588,159.2 588,157 L 588,151 C 588,148.8 589.8,147 592,147 Z M 626.5,187.5 L 610,187.5 C 603,187.5 600,190.5 600,196 C 600,201.5 603,204.5 610,204.5 L 626.5,204.5 Z"/>
+      <path d="M 677.5,121 L 687,121 C 689.2,121 691,122.8 691,125 L 691,132 C 691,134.2 689.2,136 687,136 L 679.5,136 C 674.5,136 672.5,138 672.5,143 L 672.5,147 L 687,147 C 689.2,147 691,148.8 691,151 L 691,158 C 691,160.2 689.2,162 687,162 L 672.5,162 L 672.5,214 C 672.5,216.2 670.7,218 668.5,218 L 661,218 C 658.8,218 657,216.2 657,214 L 657,162 L 652,162 C 649.8,162 648,160.2 648,158 L 648,151 C 648,148.8 649.8,147 652,147 L 657,147 L 657,142 C 657,128 664,121 677.5,121 Z"/>
+      <path d="M 705.5,122 L 713,122 C 715.2,122 717,123.8 717,126 L 717,147 L 730,147 C 732.2,147 734,148.8 734,151 L 734,158 C 734,160.2 732.2,162 730,162 L 717,162 L 717,196.5 C 717,201 719.2,203 724.5,203 L 730,203 C 732.2,203 734,204.8 734,207 L 734,214 C 734,216.2 732.2,218 730,218 L 719.5,218 C 707,218 701.5,211 701.5,197.5 L 701.5,162 L 697,162 C 694.8,162 693,160.2 693,158 L 693,151 C 693,148.8 694.8,147 697,147 L 701.5,147 L 701.5,126 C 701.5,123.8 703.3,122 705.5,122 Z"/>
+    </g>
+
+    <!-- Apps (green) -->
+    <g fill="url(#txt-green)">
+      <path fill-rule="evenodd" d="M 772,126 L 784,126 C 787,126 789.3,127.8 790.4,130.6 L 818,213 C 818.8,215.6 817,218 814.3,218 L 804.5,218 C 802.2,218 800.3,216.4 799.6,214.1 L 794,196 L 762,196 L 756.4,214.1 C 755.7,216.4 753.8,218 751.5,218 L 741.7,218 C 739,218 737.2,215.6 738,213 L 765.6,130.6 C 766.7,127.8 769,126 772,126 Z M 778,144 L 766.5,181 L 789.5,181 Z"/>
+      <path fill-rule="evenodd" d="M 827,151 L 855,151 C 871,151 880,162 880,184.5 C 880,207 871,218 855,218 L 838,218 L 838,242 C 838,244.2 836.2,246 834,246 L 827,246 C 824.8,246 823,244.2 823,242 L 823,155 C 823,152.8 824.8,151 827,151 Z M 838,165 L 838,204 L 853.5,204 C 860.8,204 865,198 865,184.5 C 865,171 860.8,165 853.5,165 Z"/>
+      <path fill-rule="evenodd" d="M 890,151 L 918,151 C 934,151 943,162 943,184.5 C 943,207 934,218 918,218 L 901,218 L 901,242 C 901,244.2 899.2,246 897,246 L 890,246 C 887.8,246 886,244.2 886,242 L 886,155 C 886,152.8 887.8,151 890,151 Z M 901,165 L 901,204 L 916.5,204 C 923.8,204 928,198 928,184.5 C 928,171 923.8,165 916.5,165 Z"/>
+      <path d="M 967,151 L 997,151 C 999.2,151 1001,152.8 1001,155 L 1001,161.5 C 1001,163.7 999.2,165.5 997,165.5 L 969.5,165.5 C 965.5,165.5 963.5,167.5 963.5,171.2 C 963.5,174.8 965.5,176.5 970,177 L 986.5,178.5 C 998,179.7 1003,186 1003,198 C 1003,211 995.5,218 982.5,218 L 952,218 C 949.8,218 948,216.2 948,214 L 948,207.5 C 948,205.3 949.8,203.5 952,203.5 L 980.5,203.5 C 985,203.5 987.5,201.5 987.5,197.8 C 987.5,194 985.2,192.2 980.5,191.8 L 964.5,190.2 C 953,189 948,183 948,171.2 C 948,158 955,151 967,151 Z"/>
+    </g>
+
+  </g>
+</svg>

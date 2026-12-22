@@ -8,6 +8,24 @@
 
 ---
 
+## [1.1] - 2026-12-22
+
+### [EN]
+#### Changed
+* Replaced the suite brand logo with the new vector master (`assets/logo.svg`, used directly in README files) and a freshly 2×-supersampled transparent rounded-corner raster export (`assets/logo.png`, `1024×354` RGBA).
+* Increased the Settings tab footer logo height from `30 px` to `38 px` (`110×38 px` at `100%` scale) for sharper readability and clearer rounded corners across all apps.
+* Cached the loaded brand logo RGBA image in memory (`_load_brand_logo_image` in `pycraftapps_core/widgets.py`) using a clean `with Image.open(...)` context manager so language switches no longer re-read `assets/logo.png` from disk.
+* Updated `tools/status.py`, `assets/README.txt`, `pycraftapps_core/paths.py`, `CORE_API.md`, and app header docstrings (`customtkinter>=5.2.2,<7`) to stay in sync with the vector logo and dependency range.
+
+### [HU]
+#### Módosítva
+* Lecseréltük a csomag logóját az új vektorgrafikus mesterfájlra (`assets/logo.svg`, amely közvetlenül a README fájlokban jelenik meg) és egy abból 2×-es túlmintavételezéssel készült, átlátszó lekerekített sarkú `assets/logo.png` (`1024×354` RGBA) változatra.
+* A **Beállítások** fül alján megjelenő logó magasságát `30 px`-ről `38 px`-re növeltük (`110×38 px` `100%`-os skálázásnál) a jobb olvashatóság és a tisztább lekerekítés érdekében.
+* A `pycraftapps_core/widgets.py` modul memóriában gyorsítótárazza a betöltött logót (`_load_brand_logo_image`, tiszta `with Image.open(...)` blokkal), így nyelvváltáskor nem olvassa újra lemezről az `assets/logo.png` fájlt.
+* Szinkronba hoztuk a `tools/status.py`, `assets/README.txt`, `pycraftapps_core/paths.py`, `CORE_API.md` fájlokat és az app fejléc-docstringeket (`customtkinter>=5.2.2,<7`).
+
+---
+
 ## [1.0] - 2026-12-01
 
 ### [EN]

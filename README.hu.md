@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="PyCraftApps Logo" width="320">
+  <img src="assets/logo.svg" alt="PyCraftApps Logo" width="320">
 </p>
 
 <h1 align="center">PyCraftApps</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/verzi%C3%B3-1.0-259A4C?style=flat-square" alt="Verzió 1.0">
+  <img src="https://img.shields.io/badge/verzi%C3%B3-1.1-259A4C?style=flat-square" alt="Verzió 1.1">
   <img src="https://img.shields.io/badge/licenc-Apache--2.0-0078D4?style=flat-square" alt="Apache-2.0 Licenc">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Windows%2010%2F11-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11">
@@ -30,7 +30,7 @@ Minden alkalmazás natívan fut **Windowson** és **Linuxon** (önálló, telep�
 | Alkalmazás | Verzió | Leírás | Útmutató és napló | Letöltés |
 | :--- | :---: | :--- | :--- | :--- |
 | **[AutoShutdown](apps/autoshutdown/README.md)** | `1.0` | Számítógép időzített leállítása, újraindítása, kijelentkeztetése, hibernálása vagy alvó módba helyezése háttérfutással és halasztható figyelmeztető ablakkal. | [Használati útmutató](apps/autoshutdown/README.md) · [Changelog](apps/autoshutdown/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
-| **[UploadChecker](apps/uploadchecker/README.md)** | `1.0` | Mentett YouTube csatornák videóinak, élő adásainak és Shortjainak egységes, kronológiai listázása pontos dátummal, megtekintésszámmal, bélyegképekkel, megtekintett-jelöléssel és TXT exporttal. | [Használati útmutató](apps/uploadchecker/README.md) · [Changelog](apps/uploadchecker/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
+| **[UploadChecker](apps/uploadchecker/README.md)** | `1.1` | Mentett YouTube csatornák videóinak, élő adásainak és Shortjainak egységes, kronológiai listázása pontos dátummal, megtekintésszámmal, bélyegképekkel, megtekintett-jelöléssel és TXT exporttal. | [Használati útmutató](apps/uploadchecker/README.md) · [Changelog](apps/uploadchecker/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
 
 ### Képernyőképek
 
@@ -41,8 +41,8 @@ Minden alkalmazás natívan fut **Windowson** és **Linuxon** (önálló, telep�
       <img src="docs/screenshots/autoshutdown.png" alt="AutoShutdown v1.0 képernyőkép" width="100%">
     </td>
     <td align="center" valign="top" width="64%">
-      <strong><a href="apps/uploadchecker/README.md">UploadChecker v1.0</a></strong><br><br>
-      <img src="docs/screenshots/uploadchecker.png" alt="UploadChecker v1.0 képernyőkép" width="100%">
+      <strong><a href="apps/uploadchecker/README.md">UploadChecker v1.1</a></strong><br><br>
+      <img src="docs/screenshots/uploadchecker.png" alt="UploadChecker v1.1 képernyőkép" width="100%">
     </td>
   </tr>
 </table>
@@ -91,8 +91,8 @@ PyCraftApps/
 ├── .github/workflows/
 │   ├── check.yml                ← Gyors CI ellenőrzés (tools/check.py) push / PR esetén
 │   └── release.yml              ← Automatikus Windows + Linux build és GitHub Release munkafolyamat
-├── pycraftapps_core/            ← Közös keretrendszer (v1.0)
-│   ├── __init__.py              ← Keretrendszer verziószáma (__version__ = "1.0")
+├── pycraftapps_core/            ← Közös keretrendszer (v1.1)
+│   ├── __init__.py              ← Keretrendszer verziószáma (__version__ = "1.1")
 │   ├── theme.py                 ← Központi színpárok (light/dark), beviteli mezők, sarokrádiuszok
 │   ├── widgets.py               ← BaseApp, Segmented, Option, Dialog, Stepper, Card, DWM címsor-szinkron
 │   ├── i18n.py                  ← Központi fordítómotor és támogatott nyelvek (LANGS)
@@ -102,9 +102,10 @@ PyCraftApps/
 │   └── locales/                 ← ÖSSZES szöveg egy helyen (en, hu, de, no, es)
 ├── apps/
 │   ├── autoshutdown/            ← AutoShutdown v1.0 (main.py, app.json, README.md, CHANGELOG.md)
-│   └── uploadchecker/           ← UploadChecker v1.0 (main.py, app.json, README.md, CHANGELOG.md)
+│   └── uploadchecker/           ← UploadChecker v1.1 (main.py, app.json, README.md, CHANGELOG.md)
 ├── assets/
-│   └── logo.png                 ← Hivatalos PyCraftApps logó
+│   ├── logo.svg                 ← Hivatalos PyCraftApps vektoros logó (README-khez)
+│   └── logo.png                 ← Nagy felbontású PNG változat az asztali appokhoz
 ├── docs/
 │   └── screenshots/             ← Alkalmazás-képernyőképek a README dokumentációhoz
 ├── licenses/                    ← Külső függőségek teljes licencszövegei (MIT, HPND, GPL-3.0, LGPL-3.0)
@@ -149,5 +150,5 @@ PyCraftApps/
 ## Licenc és védjegy
 
 * **Forráskód:** A projekt az **Apache License, Version 2.0** feltételei szerint szabadon felhasználható és módosítható (részletek a [`LICENSE`](LICENSE) fájlban).
-* **Védjegy és márkaelemek:** Az Apache 2.0 licenc 6. szakasza értelmében a **„PyCraft”** / **„PyCraftApps”** név és a hivatalos logó (`assets/logo.png`) márkaelemekre a licenc nem ad védjegyhasználati engedélyt.
+* **Védjegy és márkaelemek:** Az Apache 2.0 licenc 6. szakasza értelmében a **„PyCraft”** / **„PyCraftApps”** név és a hivatalos logó (`assets/logo.svg`, `assets/logo.png`) márkaelemekre a licenc nem ad védjegyhasználati engedélyt.
 * **Harmadik féltől származó csomagok:** A felhasznált könyvtárak (`CustomTkinter` – MIT, `Pillow` – HPND, `pystray` – LGPL-3.0) licenceit és az önálló Windows `.exe` és Linux bináris terjesztésekre vonatkozó megjegyzéseket a [`THIRD-PARTY.md`](THIRD-PARTY.md) tartalmazza.

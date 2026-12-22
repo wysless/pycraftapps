@@ -188,8 +188,10 @@ def main() -> None:
             f"{len(static_calls)} static calls & {len(all_prefixes)} dynamic prefixes verified."
         )
 
-    logo_path = os.path.join(REPO_ROOT, "assets", "logo.png")
-    print(f"Brand logo (assets/logo.png): {'present' if os.path.isfile(logo_path) else 'not set (optional)'}")
+    logo_svg = os.path.join(REPO_ROOT, "assets", "logo.svg")
+    logo_png = os.path.join(REPO_ROOT, "assets", "logo.png")
+    print(f"Brand logo (assets/logo.svg): {'present' if os.path.isfile(logo_svg) else 'not set (optional)'}")
+    print(f"Brand logo (assets/logo.png): {'present' if os.path.isfile(logo_png) else 'not set (optional)'}")
 
     print("=" * 56)
     if errors:

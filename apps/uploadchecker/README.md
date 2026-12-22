@@ -1,4 +1,4 @@
-# UploadChecker (`v1.0`)
+# UploadChecker (`v1.1`)
 
 [← Back to PyCraftApps Home](../../README.md) · [Changelog](CHANGELOG.md) · [Magyar leírás ↓](#hu-magyar-leírás)
 

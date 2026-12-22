@@ -6,7 +6,7 @@ UploadChecker - list the uploads (videos, live streams, shorts) of saved YouTube
 between two dates, newest or oldest first, with thumbnails, and export the list to a TXT file.
 
 Windows 10/11 & Linux — Python 3.10+
-    pip install customtkinter==5.2.2 pillow
+    pip install "customtkinter>=5.2.2,<7" pillow
 
 Needs a free YouTube Data API v3 key (see the Settings page of the app).
 """
@@ -528,6 +528,41 @@ def safe_filename(name: str) -> str:
     return name[:80] or "uploads"
 
 
+_MASK_LOCK = threading.Lock()
+_THUMB_MASK_CACHE: dict[tuple[int, int, int], Image.Image] = {}
+_CIRCLE_MASK_CACHE: dict[int, Image.Image] = {}
+
+
+def _get_thumb_mask(target_w: int, target_h: int, radius: int) -> Image.Image:
+    key = (target_w, target_h, radius)
+    with _MASK_LOCK:
+        mask = _THUMB_MASK_CACHE.get(key)
+        if mask is None:
+            k = 4
+            hi = Image.new("L", (target_w * k, target_h * k), 0)
+            ImageDraw.Draw(hi).rounded_rectangle(
+                (0, 0, target_w * k - 1, target_h * k - 1),
+                radius=radius * k,
+                fill=255,
+            )
+            mask = hi.resize((target_w, target_h), Image.LANCZOS)
+            _THUMB_MASK_CACHE[key] = mask
+        return mask
+
+
+def _get_circle_mask(size_px: int) -> Image.Image:
+    with _MASK_LOCK:
+        mask = _CIRCLE_MASK_CACHE.get(size_px)
+        if mask is None:
+            k = 4
+            hi = size_px * k
+            canvas = Image.new("L", (hi, hi), 0)
+            ImageDraw.Draw(canvas).ellipse((0, 0, hi - 1, hi - 1), fill=255)
+            mask = canvas.resize((size_px, size_px), Image.LANCZOS)
+            _CIRCLE_MASK_CACHE[size_px] = mask
+        return mask
+
+
 def round_thumbnail(img: Image.Image, target_w: int, target_h: int, radius: int) -> Image.Image:
     """Resize and crop thumbnail to exact target size with anti-aliased rounded corners."""
     src = img.convert("RGBA")
@@ -544,14 +579,7 @@ def round_thumbnail(img: Image.Image, target_w: int, target_h: int, radius: int)
 
     if radius <= 0:
         return src
-    k = 4
-    mask = Image.new("L", (target_w * k, target_h * k), 0)
-    ImageDraw.Draw(mask).rounded_rectangle(
-        (0, 0, target_w * k - 1, target_h * k - 1),
-        radius=radius * k,
-        fill=255,
-    )
-    src.putalpha(mask.resize((target_w, target_h), Image.LANCZOS))
+    src.putalpha(_get_thumb_mask(target_w, target_h, radius))
     return src
 
 
@@ -564,13 +592,27 @@ def round_circle_image(img: Image.Image, size_px: int) -> Image.Image:
         left = (sw - side) // 2
         top = (sh - side) // 2
         src = src.crop((left, top, left + side, top + side))
-    k = 4
-    hi = size_px * k
-    src = src.resize((hi, hi), Image.LANCZOS)
-    mask = Image.new("L", (hi, hi), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, hi - 1, hi - 1), fill=255)
-    src.putalpha(mask)
-    return src.resize((size_px, size_px), Image.LANCZOS)
+    src = src.resize((size_px, size_px), Image.LANCZOS)
+    src.putalpha(_get_circle_mask(size_px))
+    return src
+
+
+def _decode_thumb_pil(data: bytes) -> Image.Image | None:
+    try:
+        with Image.open(BytesIO(data)) as raw_img:
+            return round_thumbnail(raw_img, THUMB_W * 2, THUMB_H * 2, theme.RADIUS.thumb * 2)
+    except Exception:
+        return None
+
+
+def _decode_avatar_pils(data: bytes) -> tuple[Image.Image, Image.Image] | None:
+    try:
+        with Image.open(BytesIO(data)) as raw_img:
+            pill_pil = round_circle_image(raw_img, AVATAR_PIL_PX)
+            row_pil = round_circle_image(raw_img, AVATAR_ROW_PX * 2)
+            return pill_pil, row_pil
+    except Exception:
+        return None
 
 
 def make_placeholder_avatar(title: str, size_px: int) -> Image.Image:
@@ -658,7 +700,9 @@ class UploadCheckerApp(BaseApp):
         self.v_sort = tk.StringVar(value=s["sort"])
         self.v_cache = tk.BooleanVar(value=s["cache_enabled"])
         self.v_key = tk.StringVar(value=s["api_key"])
-        self.v_key.trace_add("write", lambda *a: self._save())
+        self._key_save_job = None
+        self.v_key.trace_add("write", lambda *a: self._schedule_key_save())
+        self._font_card_title = ctk.CTkFont(size=theme.FONT.title, weight="bold")
 
         self._cache_root = os.path.join(data_dir(self.app_name), "cache")
         self._cached_at: str | None = None
@@ -872,7 +916,8 @@ class UploadCheckerApp(BaseApp):
         ctk.CTkLabel(page, text=self._t("api_key"), anchor="w").pack(fill="x", padx=0, pady=(12, 4))
         self.ent_key = ctk.CTkEntry(page, textvariable=self.v_key, show="•", height=theme.HEIGHT.control)
         self.ent_key.pack(fill="x")
-        self.ent_key.bind("<Return>", lambda e: self.focus_set())
+        self.ent_key.bind("<Return>", lambda e: self._flush_key_save(unfocus=True))
+        self.ent_key.bind("<FocusOut>", lambda e: self._flush_key_save(unfocus=False))
         lbl_hint = ctk.CTkLabel(
             page, text=self._t("api_hint"), text_color=theme.TEXT.muted,
             anchor="w", justify="left", wraplength=620, cursor="hand2",
@@ -1080,15 +1125,19 @@ class UploadCheckerApp(BaseApp):
             self._cached_at = None
             return False
 
-    def _store_avatar_bytes(self, cid: str, data: bytes) -> bool:
+    def _store_avatar_pils(self, cid: str, pill_pil: Image.Image, row_pil: Image.Image) -> bool:
         try:
-            raw_img = Image.open(BytesIO(data))
-            self.avatar_pil[cid] = round_circle_image(raw_img, AVATAR_PIL_PX)
-            row_pil = round_circle_image(raw_img, AVATAR_ROW_PX * 2)
+            self.avatar_pil[cid] = pill_pil
             self.avatar_ctk[cid] = ctk.CTkImage(light_image=row_pil, dark_image=row_pil, size=(AVATAR_ROW_PX, AVATAR_ROW_PX))
             return True
         except Exception:
             return False
+
+    def _store_avatar_bytes(self, cid: str, data: bytes) -> bool:
+        decoded = _decode_avatar_pils(data)
+        if decoded is None:
+            return False
+        return self._store_avatar_pils(cid, decoded[0], decoded[1])
 
     def _preload_cached_avatars(self) -> None:
         for c in self.channels:
@@ -1208,7 +1257,9 @@ class UploadCheckerApp(BaseApp):
                 if data and use_cache:
                     self._cache_write_bytes("avatars", cid, data, day_str)
             if data and not self._closing:
-                self.cmdq.put(("avatar", cid, data))
+                decoded = _decode_avatar_pils(data)
+                if decoded is not None and not self._closing:
+                    self.cmdq.put(("avatar", cid, decoded[0], decoded[1]))
 
         try:
             with ThreadPoolExecutor(max_workers=4) as ex:
@@ -1340,7 +1391,7 @@ class UploadCheckerApp(BaseApp):
             self.chan_avatar_labels[c["id"]] = lbl_av
             ctk.CTkLabel(
                 row, text=c["title"], anchor="w",
-                font=ctk.CTkFont(size=theme.FONT.title, weight="bold"),
+                font=self._font_card_title,
             ).pack(side="left", padx=(0, 8), pady=10)
             ctk.CTkLabel(
                 row, text=c["handle"] or c["id"], anchor="w", text_color=theme.TEXT.muted,
@@ -1432,6 +1483,39 @@ class UploadCheckerApp(BaseApp):
             self.cmdq.put(("add_error", ApiError("other", traceback.format_exc().strip().splitlines()[-1])))
 
     # ---- persistence -------------------------------------------------------
+    def _schedule_key_save(self) -> None:
+        if self._closing:
+            return
+        if self._key_save_job is not None:
+            try:
+                self.after_cancel(self._key_save_job)
+            except Exception:
+                pass
+        self._key_save_job = self.after(300, lambda: self._flush_key_save(unfocus=False))
+
+    def _flush_key_save(self, unfocus: bool = False) -> None:
+        if self._key_save_job is not None:
+            try:
+                self.after_cancel(self._key_save_job)
+            except Exception:
+                pass
+            self._key_save_job = None
+            self._save()
+        if unfocus:
+            try:
+                self.focus_set()
+            except Exception:
+                pass
+
+    def _on_close(self) -> None:
+        if self._key_save_job is not None:
+            try:
+                self.after_cancel(self._key_save_job)
+            except Exception:
+                pass
+            self._key_save_job = None
+        super()._on_close()
+
     def _save(self) -> None:
         self._save_base()
         d_from_ok = parse_user_date(self.v_from.get())
@@ -1529,7 +1613,9 @@ class UploadCheckerApp(BaseApp):
                 if data and use_cache and gen == self._thumb_gen and not self._closing:
                     self._cache_write_bytes("thumbs", vid, data, day_str)
             if data and gen == self._thumb_gen and not self._closing:
-                self.cmdq.put(("thumb", gen, vid, data))
+                rounded = _decode_thumb_pil(data)
+                if rounded is not None and gen == self._thumb_gen and not self._closing:
+                    self.cmdq.put(("thumb", gen, vid, rounded))
 
         try:
             with ThreadPoolExecutor(max_workers=8) as ex:
@@ -1660,7 +1746,7 @@ class UploadCheckerApp(BaseApp):
         title = ctk.CTkLabel(
             row, text=clamp_title(it["title"], wl), anchor="w", justify="left",
             wraplength=wl,
-            font=ctk.CTkFont(size=theme.FONT.title, weight="bold"),
+            font=self._font_card_title,
             text_color=theme.TEXT.watched if vid in self.watched else theme.TEXT.primary,
             cursor="hand2",
         )
@@ -1816,7 +1902,7 @@ class UploadCheckerApp(BaseApp):
                 if changed_u:
                     self._save()
             elif kind == "avatar":
-                if self._store_avatar_bytes(msg[1], msg[2]):
+                if self._store_avatar_pils(msg[1], msg[2], msg[3]):
                     self._refresh_avatar_widgets()
             elif kind == "added":
                 self._on_added(msg[1])
@@ -1826,14 +1912,12 @@ class UploadCheckerApp(BaseApp):
                 self._set_add_msg(None)
                 self._message(self._error_text(msg[1]))
 
-    def _on_thumb(self, gen: int, vid: str, data: bytes) -> None:
+    def _on_thumb(self, gen: int, vid: str, rounded: Image.Image) -> None:
         if gen != self._thumb_gen:
             return
         ci = self.thumb_imgs.get(vid)
         if ci is None:
             try:
-                raw_img = Image.open(BytesIO(data))
-                rounded = round_thumbnail(raw_img, THUMB_W * 2, THUMB_H * 2, theme.RADIUS.thumb * 2)
                 ci = ctk.CTkImage(light_image=rounded, dark_image=rounded, size=(THUMB_W, THUMB_H))
             except Exception:
                 return

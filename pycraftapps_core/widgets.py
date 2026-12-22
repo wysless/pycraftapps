@@ -36,7 +36,19 @@ from .settings import (
 _OPEN_POPUP = None
 _RGB_CACHE: dict[str, tuple[int, int, int]] = {}
 _PIL_IMG_CACHE: dict[tuple, Image.Image] = {}
+_BRAND_LOGO_CACHE: dict[str, Image.Image] = {}
 _MAX_PIL_CACHE = 512
+
+
+def _load_brand_logo_image(logo_path: str) -> Image.Image:
+    """Load and cache the brand logo RGBA image, closing the file handle cleanly."""
+    cached = _BRAND_LOGO_CACHE.get(logo_path)
+    if cached is not None:
+        return cached
+    with Image.open(logo_path) as im:
+        rgba = im.convert("RGBA")
+    _BRAND_LOGO_CACHE[logo_path] = rgba
+    return rgba
 
 _PIL_TAGS = {
     "inner_parts",
@@ -2393,8 +2405,8 @@ class BaseApp(ctk.CTk):
         logo_path = resolve_brand_logo()
         if logo_path:
             try:
-                pil_logo = Image.open(logo_path).convert("RGBA")
-                max_h = 30
+                pil_logo = _load_brand_logo_image(logo_path)
+                max_h = 38
                 ratio = max_h / max(1, pil_logo.height)
                 lw = max(1, round(pil_logo.width * ratio))
                 self._logo_img = ctk.CTkImage(light_image=pil_logo, dark_image=pil_logo, size=(lw, max_h))

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="PyCraftApps Logo" width="320">
+  <img src="assets/logo.svg" alt="PyCraftApps Logo" width="320">
 </p>
 
 <h1 align="center">PyCraftApps</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0-259A4C?style=flat-square" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/version-1.1-259A4C?style=flat-square" alt="Version 1.1">
   <img src="https://img.shields.io/badge/license-Apache--2.0-0078D4?style=flat-square" alt="Apache-2.0 License">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Windows%2010%2F11-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11">
@@ -30,7 +30,7 @@ Each application runs natively across **Windows** and **Linux** (with standalone
 | Application | Version | Description | Documentation & Changelog | Download |
 | :--- | :---: | :--- | :--- | :--- |
 | **[AutoShutdown](apps/autoshutdown/README.md)** | `1.0` | Schedule a system shut down, restart, sign out, hibernate, or sleep with background mode and a postponable pre-action warning dialog. | [User Guide](apps/autoshutdown/README.md) · [Changelog](apps/autoshutdown/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
-| **[UploadChecker](apps/uploadchecker/README.md)** | `1.0` | Browse regular videos, live streams, and Shorts of saved YouTube channels in one chronological timeline with exact timestamps, view counts, thumbnails, watched tracking, and TXT export. | [User Guide](apps/uploadchecker/README.md) · [Changelog](apps/uploadchecker/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
+| **[UploadChecker](apps/uploadchecker/README.md)** | `1.1` | Browse regular videos, live streams, and Shorts of saved YouTube channels in one chronological timeline with exact timestamps, view counts, thumbnails, watched tracking, and TXT export. | [User Guide](apps/uploadchecker/README.md) · [Changelog](apps/uploadchecker/CHANGELOG.md) | [Releases](https://github.com/wysless/pycraftapps/releases) |
 
 ### Screenshots
 
@@ -41,8 +41,8 @@ Each application runs natively across **Windows** and **Linux** (with standalone
       <img src="docs/screenshots/autoshutdown.png" alt="AutoShutdown v1.0 Screenshot" width="100%">
     </td>
     <td align="center" valign="top" width="64%">
-      <strong><a href="apps/uploadchecker/README.md">UploadChecker v1.0</a></strong><br><br>
-      <img src="docs/screenshots/uploadchecker.png" alt="UploadChecker v1.0 Screenshot" width="100%">
+      <strong><a href="apps/uploadchecker/README.md">UploadChecker v1.1</a></strong><br><br>
+      <img src="docs/screenshots/uploadchecker.png" alt="UploadChecker v1.1 Screenshot" width="100%">
     </td>
   </tr>
 </table>
@@ -91,8 +91,8 @@ PyCraftApps/
 ├── .github/workflows/
 │   ├── check.yml                ← Fast CI validation (tools/check.py) on push & PR
 │   └── release.yml              ← Automated Windows + Linux build & GitHub Release workflow
-├── pycraftapps_core/            ← Shared desktop framework (v1.0)
-│   ├── __init__.py              ← Framework version (__version__ = "1.0")
+├── pycraftapps_core/            ← Shared desktop framework (v1.1)
+│   ├── __init__.py              ← Framework version (__version__ = "1.1")
 │   ├── theme.py                 ← Central (light, dark) color pairs, entry styles, corner radii
 │   ├── widgets.py               ← BaseApp, Segmented, Option, Dialog, Stepper, Card, DWM titlebar sync
 │   ├── i18n.py                  ← Centralized localization engine & supported LANGS registry
@@ -102,9 +102,10 @@ PyCraftApps/
 │   └── locales/                 ← ALL UI strings in one place (en, hu, de, no, es)
 ├── apps/
 │   ├── autoshutdown/            ← AutoShutdown v1.0 (main.py, app.json, README.md, CHANGELOG.md)
-│   └── uploadchecker/           ← UploadChecker v1.0 (main.py, app.json, README.md, CHANGELOG.md)
+│   └── uploadchecker/           ← UploadChecker v1.1 (main.py, app.json, README.md, CHANGELOG.md)
 ├── assets/
-│   └── logo.png                 ← Official PyCraftApps brand logo
+│   ├── logo.svg                 ← Official PyCraftApps vector logo (used in READMEs)
+│   └── logo.png                 ← High-res PNG export for desktop apps
 ├── docs/
 │   └── screenshots/             ← Application screenshots for README documentation
 ├── licenses/                    ← Full third-party license texts (MIT, HPND, GPL-3.0, LGPL-3.0)
@@ -149,5 +150,5 @@ PyCraftApps/
 ## License & Trademarks
 
 * **Source Code:** Licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE)).
-* **Trademarks & Brand Assets:** Per Section 6 of the Apache License 2.0, this license does not grant permission to use the **"PyCraft"** / **"PyCraftApps"** trade names or the official logo (`assets/logo.png`).
+* **Trademarks & Brand Assets:** Per Section 6 of the Apache License 2.0, this license does not grant permission to use the **"PyCraft"** / **"PyCraftApps"** trade names or the official logo (`assets/logo.svg`, `assets/logo.png`).
 * **Third-Party Libraries:** Licensing details for bundled dependencies (`CustomTkinter` – MIT, `Pillow` – HPND, `pystray` – LGPL-3.0) and LGPL notices for standalone Windows `.exe` and Linux distributions are documented in [`THIRD-PARTY.md`](THIRD-PARTY.md).
